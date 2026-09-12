@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회의정리 - AI 회의 정리 서비스</title>
+<style>
+  :root {
+    --color-bg: #f7f8fa;
+    --color-surface: #ffffff;
+    --color-border: #e2e5ea;
+    --color-text: #1f2430;
+    --color-text-sub: #656d7a;
+    --color-primary: #2f6fed;
+    --color-primary-dark: #244fb0;
+    --radius: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  header.hero {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  header.hero h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+  }
+
+  header.hero p {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 15px;
+  }
+
+  .guide {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+  }
+
+  .guide h2 {
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: var(--color-text-sub);
+    font-weight: 600;
+  }
+
+  .guide ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--color-text);
+  }
+
+  .guide li {
+    margin-bottom: 4px;
+  }
+
+  .guide li:last-child {
+    margin-bottom: 0;
+  }
+
+  section.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  textarea#meetingInput {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    padding: 14px;
+    font-size: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-family: inherit;
+    color: var(--color-text);
+    background: #fbfcfe;
+  }
+
+  textarea#meetingInput:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: #ffffff;
+  }
+
+  .field-guide {
+    font-size: 13px;
+    color: var(--color-text-sub);
+    margin: 0 0 14px;
+  }
+
+  .example-box {
+    background: #f3f6fc;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .example-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .example-box-header span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-sub);
+  }
+
+  button#fillExampleBtn {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: #fff;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  button#fillExampleBtn:hover {
+    background: #eaf0fe;
+  }
+
+  .example-text {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text);
+  }
+
+  .textarea-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .hint {
+    font-size: 13px;
+    color: var(--color-text-sub);
+    margin: 0;
+  }
+
+  .char-count {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+  }
+
+  button#summarizeBtn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button#summarizeBtn:hover {
+    background: var(--color-primary-dark);
+  }
+
+  button#summarizeBtn:disabled {
+    background: #b7c3d9;
+    cursor: not-allowed;
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .result-header h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .badge {
+    font-size: 12px;
+    color: var(--color-text-sub);
+  }
+
+  #resultArea {
+    min-height: 120px;
+  }
+
+  .empty-state {
+    color: var(--color-text-sub);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 10px;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+  }
+
+  .summary-block + .summary-block {
+    margin-top: 16px;
+  }
+
+  .summary-block h3 {
+    font-size: 13px;
+    color: var(--color-primary);
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+
+  .summary-block ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .summary-block li {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  footer.notice {
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-sub);
+    margin-top: 24px;
+  }
+
+  @media (max-width: 480px) {
+    header.hero h1 {
+      font-size: 24px;
+    }
+
+    section.card {
+      padding: 16px;
+    }
+
+    textarea#meetingInput {
+      min-height: 180px;
+    }
+
+    .textarea-footer {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .char-count {
+      align-self: flex-end;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>회의정리</h1>
+      <p>회의 내용을 붙여넣으면, 핵심만 골라서 정리해드려요.</p>
+    </header>
+
+    <div class="guide">
+      <h2>이렇게 사용하세요</h2>
+      <ol>
+        <li>아래 입력창에 회의 내용을 붙여넣으세요.</li>
+        <li>'회의 내용 정리하기' 버튼을 누르세요.</li>
+        <li>정리된 핵심 내용을 아래에서 확인하세요.</li>
+      </ol>
+    </div>
+
+    <section class="card">
+      <label class="field-label" for="meetingInput">회의 내용</label>
+      <p class="field-guide">회의 중 나눈 대화, 메모, 녹취 텍스트를 형식에 상관없이 그대로 붙여넣으세요.</p>
+
+      <div class="example-box">
+        <div class="example-box-header">
+          <span>입력 예시</span>
+          <button id="fillExampleBtn" type="button">이 예시로 채워보기</button>
+        </div>
+        <p class="example-text" id="exampleText">오늘 회의에서는 3분기 마케팅 예산안을 논의했습니다. 김대리가 온라인 광고 예산을 20% 늘리자고 제안했고, 박팀장이 이를 승인했습니다. 이번 주 금요일까지 예산안 초안을 작성하기로 했습니다. 다음 회의는 다음 주 화요일 오후 2시입니다.</p>
+      </div>
+
+      <textarea id="meetingInput" placeholder="예) 오늘 회의에서는 3분기 마케팅 예산안을 논의했습니다. 김대리가 온라인 광고 예산을 20% 늘리자고 제안했고, 박팀장이 이를 승인했습니다. 다음 회의는 다음 주 화요일 오후 2시입니다..."></textarea>
+      <div class="textarea-footer">
+        <p class="hint">회의록, 녹취 텍스트, 메모 등 형식에 상관없이 붙여넣어도 괜찮아요.</p>
+        <span class="char-count" id="charCount">0자</span>
+      </div>
+      <button id="summarizeBtn" type="button">회의 내용 정리하기</button>
+    </section>
+
+    <section class="card">
+      <div class="result-header">
+        <h2>정리 결과</h2>
+        <span class="badge" id="resultBadge"></span>
+      </div>
+      <div id="resultArea">
+        <div class="empty-state" id="emptyState">
+          아직 정리된 내용이 없어요.<br>
+          위에 회의 내용을 입력하고 버튼을 눌러보세요.
+        </div>
+      </div>
+    </section>
+
+    <footer class="notice">
+      * 지금 화면은 서비스의 모습을 보여주는 예시이며, 실제 AI 요약 결과와 다를 수 있어요.
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var textarea = document.getElementById('meetingInput');
+  var button = document.getElementById('summarizeBtn');
+  var resultArea = document.getElementById('resultArea');
+  var resultBadge = document.getElementById('resultBadge');
+  var charCount = document.getElementById('charCount');
+  var fillExampleBtn = document.getElementById('fillExampleBtn');
+  var exampleText = document.getElementById('exampleText');
+
+  function updateCharCount() {
+    charCount.textContent = textarea.value.length + '자';
+  }
+
+  textarea.addEventListener('input', updateCharCount);
+  updateCharCount();
+
+  fillExampleBtn.addEventListener('click', function () {
+    textarea.value = exampleText.textContent;
+    updateCharCount();
+    textarea.focus();
+  });
+
+  var DECISION_WORDS = ['결정', '확정', '승인', '하기로', '진행하기로', '채택'];
+  var ACTION_WORDS = ['해야', '담당', '맡', '까지 완료', '진행할', '예정입니다', '준비'];
+  var SCHEDULE_WORDS = ['다음 회의', '일정', '까지', '오전', '오후', '월요일', '화요일', '수요일', '목요일', '금요일', '주까지'];
+
+  function splitSentences(text) {
+    var normalized = text.replace(/\r\n/g, '\n');
+    var rawLines = normalized.split('\n');
+    var sentences = [];
+
+    rawLines.forEach(function (line) {
+      var trimmedLine = line.trim();
+      if (!trimmedLine) return;
+      var parts = trimmedLine.split(/(?<=[.!?。])\s+/);
+      parts.forEach(function (part) {
+        var s = part.trim();
+        if (s.length > 1) sentences.push(s);
+      });
+    });
+
+    return sentences;
+  }
+
+  function containsAny(sentence, words) {
+    return words.some(function (w) {
+      return sentence.indexOf(w) !== -1;
+    });
+  }
+
+  function buildSummary(text) {
+    var sentences = splitSentences(text);
+
+    var decisions = sentences.filter(function (s) { return containsAny(s, DECISION_WORDS); });
+    var actions = sentences.filter(function (s) { return containsAny(s, ACTION_WORDS) && decisions.indexOf(s) === -1; });
+    var schedules = sentences.filter(function (s) {
+      return containsAny(s, SCHEDULE_WORDS) && decisions.indexOf(s) === -1 && actions.indexOf(s) === -1;
+    });
+
+    var picked = decisions.concat(actions).concat(schedules);
+    var overview = sentences.filter(function (s) { return picked.indexOf(s) === -1; }).slice(0, 3);
+
+    if (overview.length === 0 && picked.length === 0 && sentences.length > 0) {
+      overview = sentences.slice(0, Math.min(3, sentences.length));
+    }
+
+    return {
+      overview: overview,
+      decisions: decisions.slice(0, 5),
+      actions: actions.slice(0, 5),
+      schedules: schedules.slice(0, 5)
+    };
+  }
+
+  function renderBlock(title, items) {
+    if (items.length === 0) return '';
+    var lis = items.map(function (item) {
+      return '<li>' + escapeHtml(item) + '</li>';
+    }).join('');
+    return '<div class="summary-block"><h3>' + title + '</h3><ul>' + lis + '</ul></div>';
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function showResult(summary) {
+    var html = '';
+    html += renderBlock('전체 내용', summary.overview);
+    html += renderBlock('결정 사항', summary.decisions);
+    html += renderBlock('실행 항목', summary.actions);
+    html += renderBlock('일정 관련', summary.schedules);
+
+    if (!html) {
+      html = '<div class="empty-state">핵심 내용을 찾지 못했어요.<br>회의 내용을 조금 더 자세히 입력해 주세요.</div>';
+    }
+
+    resultArea.innerHTML = html;
+  }
+
+  button.addEventListener('click', function () {
+    var text = textarea.value.trim();
+
+    if (!text) {
+      resultArea.innerHTML = '<div class="empty-state">먼저 회의 내용을 입력해 주세요.</div>';
+      resultBadge.textContent = '';
+      return;
+    }
+
+    resultBadge.textContent = '정리 중...';
+    button.disabled = true;
+
+    setTimeout(function () {
+      var summary = buildSummary(text);
+      showResult(summary);
+      resultBadge.textContent = '정리 완료';
+      button.disabled = false;
+    }, 400);
+  });
+})();
+</script>
+</body>
+</html>
