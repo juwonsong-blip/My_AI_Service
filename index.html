@@ -13,6 +13,9 @@
     --color-text-sub: #656d7a;
     --color-primary: #2f6fed;
     --color-primary-dark: #244fb0;
+    --color-primary-soft: #eaf0fe;
+    --color-danger: #d64545;
+    --color-success: #1f9d61;
     --radius: 10px;
   }
 
@@ -89,11 +92,248 @@
     margin-bottom: 20px;
   }
 
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    margin: 0 0 14px;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
   label.field-label {
     display: block;
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 8px;
+  }
+
+  /* ---------- 공통 입력칸 ---------- */
+  .input {
+    width: 100%;
+    padding: 9px 11px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--color-text);
+    background: #fbfcfe;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: #ffffff;
+  }
+
+  .input.is-invalid {
+    border-color: var(--color-danger);
+  }
+
+  /* ---------- 1. 회의 정보 ---------- */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+  }
+
+  .info-grid .full {
+    grid-column: 1 / -1;
+  }
+
+  .info-grid label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-sub);
+    margin-bottom: 4px;
+  }
+
+  .time-range {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .time-range span {
+    color: var(--color-text-sub);
+  }
+
+  .attendee-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0 8px;
+  }
+
+  .attendee-head h3 {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .attendee-count {
+    font-size: 12px;
+    color: var(--color-text-sub);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .attendee-row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr auto;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .btn-icon {
+    width: 36px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color-text-sub);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .btn-icon:hover {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
+
+  .btn-outline {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: #fff;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    background: var(--color-primary-soft);
+  }
+
+  /* ---------- 2. 녹화본 첨부 ---------- */
+  .dropzone {
+    display: block;
+    border: 2px dashed #c7d3ea;
+    border-radius: var(--radius);
+    background: #f8faff;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .dropzone:hover,
+  .dropzone.is-dragover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .dropzone-icon {
+    font-size: 30px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .dropzone strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .dropzone small {
+    display: block;
+    color: var(--color-text-sub);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .file-info {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .file-info.is-visible {
+    display: block;
+  }
+
+  .file-name {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .file-meta {
+    font-size: 12px;
+    color: var(--color-text-sub);
+  }
+
+  .progress-steps {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  .progress-steps li {
+    flex: 1;
+    font-size: 12px;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 6px;
+    background: #f1f3f6;
+    color: var(--color-text-sub);
+  }
+
+  .progress-steps li.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .progress-steps li.is-done {
+    background: #e6f6ee;
+    color: var(--color-success);
+    font-weight: 600;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 14px;
+    color: var(--color-text-sub);
+    font-size: 13px;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
   }
 
   textarea#meetingInput {
@@ -156,7 +396,7 @@
   }
 
   button#fillExampleBtn:hover {
-    background: #eaf0fe;
+    background: var(--color-primary-soft);
   }
 
   .example-text {
@@ -186,7 +426,7 @@
     white-space: nowrap;
   }
 
-  button#summarizeBtn {
+  .btn-primary {
     display: block;
     width: 100%;
     margin-top: 16px;
@@ -200,15 +440,16 @@
     cursor: pointer;
   }
 
-  button#summarizeBtn:hover {
+  .btn-primary:hover {
     background: var(--color-primary-dark);
   }
 
-  button#summarizeBtn:disabled {
+  .btn-primary:disabled {
     background: #b7c3d9;
     cursor: not-allowed;
   }
 
+  /* ---------- 3. 정리 결과 ---------- */
   .result-header {
     display: flex;
     align-items: center;
@@ -216,8 +457,7 @@
     margin-bottom: 12px;
   }
 
-  .result-header h2 {
-    font-size: 15px;
+  .result-header .card-title {
     margin: 0;
   }
 
@@ -260,6 +500,110 @@
     font-size: 14px;
   }
 
+  /* ---------- 4. 후속 조치 + 메일 ---------- */
+  #followupCard {
+    display: none;
+  }
+
+  #followupCard.is-visible {
+    display: block;
+  }
+
+  .followup-table-head,
+  .followup-row {
+    display: grid;
+    grid-template-columns: 2.4fr 1fr 1fr auto;
+    gap: 8px;
+  }
+
+  .followup-table-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-sub);
+    margin-bottom: 6px;
+  }
+
+  .followup-row {
+    margin-bottom: 8px;
+  }
+
+  .followup-empty {
+    font-size: 13px;
+    color: var(--color-text-sub);
+    padding: 10px 0;
+  }
+
+  .mail-box {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mail-to {
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+
+  .mail-to strong {
+    color: var(--color-text-sub);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .mail-message {
+    font-size: 13px;
+    margin: 8px 0 0;
+    min-height: 1em;
+  }
+
+  .mail-message.is-error {
+    color: var(--color-danger);
+  }
+
+  .mail-message.is-ok {
+    color: var(--color-success);
+  }
+
+  .mail-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .mail-actions .btn-primary {
+    margin-top: 0;
+    flex: 1;
+  }
+
+  .mail-actions .btn-outline {
+    flex-shrink: 0;
+    padding: 0 14px;
+  }
+
+  details.mail-preview {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  details.mail-preview summary {
+    cursor: pointer;
+    color: var(--color-text-sub);
+  }
+
+  details.mail-preview pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: inherit;
+    font-size: 13px;
+    background: #f7f8fa;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0 0;
+    max-height: 320px;
+    overflow: auto;
+  }
+
   footer.notice {
     text-align: center;
     font-size: 12px;
@@ -276,6 +620,23 @@
       padding: 16px;
     }
 
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .attendee-row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .attendee-row .attendee-email {
+      grid-column: 1 / 2;
+    }
+
+    .attendee-row .btn-icon {
+      grid-row: 1 / 3;
+      grid-column: 2 / 3;
+    }
+
     textarea#meetingInput {
       min-height: 180px;
     }
@@ -288,6 +649,28 @@
     .char-count {
       align-self: flex-end;
     }
+
+    .followup-table-head {
+      display: none;
+    }
+
+    .followup-row {
+      grid-template-columns: 1fr 1fr auto;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .followup-row .followup-task {
+      grid-column: 1 / -1;
+    }
+
+    .mail-actions {
+      flex-direction: column;
+    }
+
+    .mail-actions .btn-outline {
+      padding: 10px 14px;
+    }
   }
 </style>
 </head>
@@ -295,20 +678,77 @@
   <div class="page">
     <header class="hero">
       <h1>회의정리</h1>
-      <p>회의 내용을 붙여넣으면, 핵심만 골라서 정리해드려요.</p>
+      <p>회의 녹화본이나 회의 내용을 넣으면, 핵심과 후속 조치를 정리해 참석자에게 보내드려요.</p>
     </header>
 
     <div class="guide">
       <h2>이렇게 사용하세요</h2>
       <ol>
-        <li>아래 입력창에 회의 내용을 붙여넣으세요.</li>
-        <li>'회의 내용 정리하기' 버튼을 누르세요.</li>
-        <li>정리된 핵심 내용을 아래에서 확인하세요.</li>
+        <li>회의 일정과 참석자(이름·이메일)를 입력하세요.</li>
+        <li>회의 녹화본을 첨부하거나, 회의 내용을 직접 붙여넣으세요.</li>
+        <li>정리 결과와 후속 조치(할 일·담당자·기한)를 확인하고 필요하면 고치세요.</li>
+        <li>'참석자에게 메일 보내기'를 누르면 메일이 작성된 상태로 열려요.</li>
       </ol>
     </div>
 
+    <!-- ===== 1. 회의 정보 ===== -->
     <section class="card">
-      <label class="field-label" for="meetingInput">회의 내용</label>
+      <h2 class="card-title"><span class="step-num">1</span>회의 정보</h2>
+
+      <div class="info-grid">
+        <div class="full">
+          <label for="meetingTitle">회의명</label>
+          <input class="input" id="meetingTitle" type="text" placeholder="예) 겨울 시즌 주방용품 프로모션 회의">
+        </div>
+        <div>
+          <label for="meetingDate">날짜</label>
+          <input class="input" id="meetingDate" type="date">
+        </div>
+        <div>
+          <label for="meetingStart">시간</label>
+          <div class="time-range">
+            <input class="input" id="meetingStart" type="time" value="14:00" aria-label="시작 시간">
+            <span>~</span>
+            <input class="input" id="meetingEnd" type="time" value="15:00" aria-label="종료 시간">
+          </div>
+        </div>
+        <div class="full">
+          <label for="meetingPlace">장소</label>
+          <input class="input" id="meetingPlace" type="text" placeholder="예) 본사 3층 회의실 / 화상회의(Teams)">
+        </div>
+      </div>
+
+      <div class="attendee-head">
+        <h3>참석자 <span class="attendee-count" id="attendeeCount"></span></h3>
+        <button class="btn-outline" id="addAttendeeBtn" type="button">+ 참석자 추가</button>
+      </div>
+      <div id="attendeeList"></div>
+      <p class="hint">이메일을 입력한 참석자에게 후속 조치 메일이 보내져요.</p>
+    </section>
+
+    <!-- ===== 2. 회의 내용 (녹화본 / 직접 입력) ===== -->
+    <section class="card">
+      <h2 class="card-title"><span class="step-num">2</span>회의 내용</h2>
+
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <div class="dropzone-icon">🎬</div>
+        <strong>회의 녹화본을 끌어다 놓거나 클릭해서 선택하세요</strong>
+        <small>음성·영상 파일 (mp3, m4a, wav, mp4, mov, webm) · 첨부하면 자동으로 요약돼요</small>
+      </label>
+      <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov,.webm" hidden>
+
+      <div class="file-info" id="fileInfo">
+        <div class="file-name" id="fileName"></div>
+        <div class="file-meta" id="fileMeta"></div>
+        <ol class="progress-steps" id="progressSteps">
+          <li>① 파일 확인</li>
+          <li>② 음성 → 글자 변환</li>
+          <li>③ 요약 정리</li>
+        </ol>
+      </div>
+
+      <div class="divider">또는 직접 붙여넣기</div>
+
       <p class="field-guide">회의 중 나눈 대화, 메모, 녹취 텍스트를 형식에 상관없이 그대로 붙여넣으세요.</p>
 
       <div class="example-box">
@@ -321,32 +761,63 @@
 
       <textarea id="meetingInput" placeholder="예) 오늘 회의에서는 3분기 마케팅 예산안을 논의했습니다. 김대리가 온라인 광고 예산을 20% 늘리자고 제안했고, 박팀장이 이를 승인했습니다. 다음 회의는 다음 주 화요일 오후 2시입니다..."></textarea>
       <div class="textarea-footer">
-        <p class="hint">회의록, 녹취 텍스트, 메모 등 형식에 상관없이 붙여넣어도 괜찮아요.</p>
+        <p class="hint">녹화본을 첨부하면 변환된 대화 내용이 이곳에 채워져요. 직접 고친 뒤 다시 정리할 수도 있어요.</p>
         <span class="char-count" id="charCount">0자</span>
       </div>
-      <button id="summarizeBtn" type="button">회의 내용 정리하기</button>
+      <button class="btn-primary" id="summarizeBtn" type="button">회의 내용 정리하기</button>
     </section>
 
+    <!-- ===== 3. 정리 결과 ===== -->
     <section class="card">
       <div class="result-header">
-        <h2>정리 결과</h2>
+        <h2 class="card-title"><span class="step-num">3</span>정리 결과</h2>
         <span class="badge" id="resultBadge"></span>
       </div>
       <div id="resultArea">
         <div class="empty-state" id="emptyState">
           아직 정리된 내용이 없어요.<br>
-          위에 회의 내용을 입력하고 버튼을 눌러보세요.
+          위에 녹화본을 첨부하거나 회의 내용을 입력해 보세요.
         </div>
       </div>
     </section>
 
+    <!-- ===== 4. 후속 조치 + 메일 발송 ===== -->
+    <section class="card" id="followupCard">
+      <div class="result-header">
+        <h2 class="card-title"><span class="step-num">4</span>후속 조치 (Follow-up)</h2>
+        <button class="btn-outline" id="addFollowupBtn" type="button">+ 항목 추가</button>
+      </div>
+      <p class="field-guide">회의 내용에서 찾은 할 일이에요. 담당자와 기한을 확인하고 필요하면 고쳐주세요.</p>
+
+      <div class="followup-table-head">
+        <span>할 일</span><span>담당자</span><span>기한</span><span></span>
+      </div>
+      <div id="followupList"></div>
+      <datalist id="attendeeNames"></datalist>
+
+      <div class="mail-box">
+        <p class="mail-to"><strong>받는 사람</strong><span id="mailTo">-</span></p>
+        <div class="mail-actions">
+          <button class="btn-primary" id="sendMailBtn" type="button">✉ 참석자에게 메일 보내기</button>
+          <button class="btn-outline" id="copyMailBtn" type="button">본문 복사</button>
+        </div>
+        <p class="mail-message" id="mailMessage"></p>
+        <details class="mail-preview">
+          <summary>보낼 메일 미리보기</summary>
+          <pre id="mailPreview"></pre>
+        </details>
+      </div>
+    </section>
+
     <footer class="notice">
-      * 지금 화면은 서비스의 모습을 보여주는 예시이며, 실제 AI 요약 결과와 다를 수 있어요.
+      * 지금 화면은 서비스의 모습을 보여주는 예시예요. 녹화본을 첨부해도 실제 음성 변환은 하지 않고 예시 대화로 채워지며,<br>
+      첨부한 파일은 내 컴퓨터 밖으로 전송되지 않아요. 메일은 내 메일 프로그램에서 직접 '보내기'를 눌러야 발송돼요.
     </footer>
   </div>
 
 <script>
 (function () {
+  // ===== 화면 요소 =====
   var textarea = document.getElementById('meetingInput');
   var button = document.getElementById('summarizeBtn');
   var resultArea = document.getElementById('resultArea');
@@ -355,6 +826,122 @@
   var fillExampleBtn = document.getElementById('fillExampleBtn');
   var exampleText = document.getElementById('exampleText');
 
+  var meetingTitle = document.getElementById('meetingTitle');
+  var meetingDate = document.getElementById('meetingDate');
+  var meetingStart = document.getElementById('meetingStart');
+  var meetingEnd = document.getElementById('meetingEnd');
+  var meetingPlace = document.getElementById('meetingPlace');
+  var attendeeList = document.getElementById('attendeeList');
+  var attendeeCount = document.getElementById('attendeeCount');
+  var addAttendeeBtn = document.getElementById('addAttendeeBtn');
+  var attendeeNames = document.getElementById('attendeeNames');
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var fileName = document.getElementById('fileName');
+  var fileMeta = document.getElementById('fileMeta');
+  var progressSteps = document.getElementById('progressSteps').children;
+
+  var followupCard = document.getElementById('followupCard');
+  var followupList = document.getElementById('followupList');
+  var addFollowupBtn = document.getElementById('addFollowupBtn');
+  var mailTo = document.getElementById('mailTo');
+  var sendMailBtn = document.getElementById('sendMailBtn');
+  var copyMailBtn = document.getElementById('copyMailBtn');
+  var mailMessage = document.getElementById('mailMessage');
+  var mailPreview = document.getElementById('mailPreview');
+
+  // 최근 정리 결과 (메일 본문에 사용)
+  var lastSummary = null;
+  // 후속 조치 목록: [{ task, owner, due }]
+  var followups = [];
+
+  // ===== 공통 도구 =====
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // 오늘 날짜를 기본값으로 넣기
+  (function setToday() {
+    var d = new Date();
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    meetingDate.value = d.getFullYear() + '-' + mm + '-' + dd;
+  })();
+
+  // ===== 1. 참석자 목록 =====
+  function addAttendeeRow(name, email) {
+    var row = document.createElement('div');
+    row.className = 'attendee-row';
+    row.innerHTML =
+      '<input class="input attendee-name" type="text" placeholder="이름 (예: 김민수)" aria-label="참석자 이름">' +
+      '<input class="input attendee-email" type="email" placeholder="이메일 (예: minsu@company.com)" aria-label="참석자 이메일">' +
+      '<button class="btn-icon" type="button" title="참석자 삭제" aria-label="참석자 삭제">×</button>';
+
+    row.querySelector('.attendee-name').value = name || '';
+    row.querySelector('.attendee-email').value = email || '';
+
+    row.querySelector('.btn-icon').addEventListener('click', function () {
+      row.remove();
+      if (attendeeList.children.length === 0) addAttendeeRow();
+      onAttendeesChanged();
+    });
+
+    attendeeList.appendChild(row);
+  }
+
+  // 이름 또는 이메일이 입력된 참석자만 돌려줌
+  function getAttendees() {
+    var rows = attendeeList.querySelectorAll('.attendee-row');
+    var list = [];
+    rows.forEach(function (row) {
+      var name = row.querySelector('.attendee-name').value.trim();
+      var email = row.querySelector('.attendee-email').value.trim();
+      if (name || email) list.push({ name: name, email: email });
+    });
+    return list;
+  }
+
+  function onAttendeesChanged() {
+    var attendees = getAttendees();
+    attendeeCount.textContent = attendees.length ? attendees.length + '명' : '';
+
+    // 이메일 형식이 틀린 칸은 빨간 테두리로 표시
+    attendeeList.querySelectorAll('.attendee-email').forEach(function (input) {
+      var v = input.value.trim();
+      input.classList.toggle('is-invalid', v !== '' && !isValidEmail(v));
+    });
+
+    // 후속 조치 '담당자' 칸의 자동완성 목록 갱신
+    attendeeNames.innerHTML = attendees
+      .filter(function (a) { return a.name; })
+      .map(function (a) { return '<option value="' + escapeHtml(a.name) + '">'; })
+      .join('');
+
+    updateMailArea();
+  }
+
+  attendeeList.addEventListener('input', onAttendeesChanged);
+  addAttendeeBtn.addEventListener('click', function () {
+    addAttendeeRow();
+    var inputs = attendeeList.querySelectorAll('.attendee-name');
+    inputs[inputs.length - 1].focus();
+  });
+  [meetingTitle, meetingDate, meetingStart, meetingEnd, meetingPlace].forEach(function (el) {
+    el.addEventListener('input', updateMailArea);
+  });
+
+  addAttendeeRow();
+  addAttendeeRow();
+
+  // ===== 2-1. 직접 입력 =====
   function updateCharCount() {
     charCount.textContent = textarea.value.length + '자';
   }
@@ -368,6 +955,140 @@
     textarea.focus();
   });
 
+  // ===== 2-2. 녹화본 첨부 (시안: 실제 음성 변환 대신 예시 대화를 채움) =====
+  var ALLOWED_EXT = ['mp3', 'm4a', 'wav', 'mp4', 'mov', 'webm', 'aac', 'ogg'];
+  var DEMO_NAMES = ['김민수', '박지영', '이서연'];
+
+  // 녹화본에서 변환된 것으로 가정하는 예시 대화
+  // {A}{B}{C} 자리에는 입력한 참석자 이름이 들어감 (없으면 예시 이름)
+  var DEMO_TRANSCRIPT = [
+    '오늘 회의는 겨울 시즌 주방용품 프로모션 계획을 논의했습니다.',
+    '{A} 님이 수세미·고무장갑 묶음 상품의 온라인 광고 예산을 20% 늘리자고 제안했고, {B} 님이 이를 승인했습니다.',
+    '프로모션 기간은 12월 15일부터 1월 15일까지로 확정했습니다.',
+    '{A} 님이 이번 주 금요일까지 광고 예산안 초안을 준비하기로 했습니다.',
+    '{C} 님이 쿠팡·네이버 상세페이지 개편안을 담당하고 12월 10일까지 공유할 예정입니다.',
+    '{B} 님은 다음 주 수요일까지 유통사 담당자와 행사 조건을 협의해야 합니다.',
+    '다음 회의는 다음 주 화요일 오후 2시입니다.'
+  ].join('\n');
+
+  function formatFileSize(bytes) {
+    if (bytes >= 1024 * 1024 * 1024) return (bytes / 1024 / 1024 / 1024).toFixed(1) + 'GB';
+    if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + 'MB';
+    return Math.max(1, Math.round(bytes / 1024)) + 'KB';
+  }
+
+  function formatDuration(sec) {
+    if (!isFinite(sec) || sec <= 0) return '';
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = Math.floor(sec % 60);
+    return (h ? h + '시간 ' : '') + (m ? m + '분 ' : '') + (h ? '' : s + '초');
+  }
+
+  // 녹화본 길이(재생 시간) 읽기 — 파일은 내 컴퓨터 안에서만 읽음
+  function readDuration(file, callback) {
+    var isVideo = file.type.indexOf('video') === 0;
+    var media = document.createElement(isVideo ? 'video' : 'audio');
+    var url = URL.createObjectURL(file);
+    var done = false;
+    function finish(sec) {
+      if (done) return;
+      done = true;
+      URL.revokeObjectURL(url);
+      callback(sec);
+    }
+    media.preload = 'metadata';
+    media.onloadedmetadata = function () { finish(media.duration); };
+    media.onerror = function () { finish(0); };
+    setTimeout(function () { finish(0); }, 3000);
+    media.src = url;
+  }
+
+  function setProgress(activeIndex) {
+    for (var i = 0; i < progressSteps.length; i++) {
+      progressSteps[i].className = i < activeIndex ? 'is-done' : (i === activeIndex ? 'is-active' : '');
+    }
+  }
+
+  function buildDemoTranscript() {
+    var names = getAttendees()
+      .map(function (a) { return a.name; })
+      .filter(function (n) { return n; });
+    if (names.length === 0) names = DEMO_NAMES;
+    var A = names[0];
+    var B = names[1] || names[0];
+    var C = names[2] || names[0];
+    return DEMO_TRANSCRIPT.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{C\}/g, C);
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    var isMedia = file.type.indexOf('audio') === 0 || file.type.indexOf('video') === 0 || ALLOWED_EXT.indexOf(ext) !== -1;
+
+    fileInfo.classList.add('is-visible');
+    fileName.textContent = file.name;
+
+    if (!isMedia) {
+      fileMeta.textContent = '음성 또는 영상 파일만 첨부할 수 있어요. (mp3, m4a, wav, mp4, mov, webm)';
+      setProgress(-1);
+      return;
+    }
+
+    fileMeta.textContent = formatFileSize(file.size) + ' · 길이 확인 중...';
+    setProgress(0);
+    button.disabled = true;
+    resultBadge.textContent = '녹화본 확인 중...';
+
+    readDuration(file, function (sec) {
+      var dur = formatDuration(sec);
+      fileMeta.textContent = formatFileSize(file.size) + (dur ? ' · 길이 ' + dur : '');
+
+      // ② 음성 → 글자 변환 (시안: 예시 대화로 대체)
+      setProgress(1);
+      resultBadge.textContent = '음성을 글자로 바꾸는 중...';
+
+      setTimeout(function () {
+        textarea.value = buildDemoTranscript();
+        updateCharCount();
+
+        // ③ 요약 정리
+        setProgress(2);
+        resultBadge.textContent = '정리 중...';
+
+        setTimeout(function () {
+          runSummary(textarea.value);
+          setProgress(3);
+          button.disabled = false;
+        }, 700);
+      }, 1200);
+    });
+  }
+
+  fileInput.addEventListener('change', function () {
+    handleFile(fileInput.files[0]);
+    fileInput.value = ''; // 같은 파일을 다시 선택해도 동작하도록 초기화
+  });
+
+  ['dragenter', 'dragover'].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) {
+      e.preventDefault();
+      dropzone.classList.add('is-dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) {
+      e.preventDefault();
+      dropzone.classList.remove('is-dragover');
+    });
+  });
+  dropzone.addEventListener('drop', function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files.length) handleFile(files[0]);
+  });
+
+  // ===== 3. 요약 =====
   var DECISION_WORDS = ['결정', '확정', '승인', '하기로', '진행하기로', '채택'];
   var ACTION_WORDS = ['해야', '담당', '맡', '까지 완료', '진행할', '예정입니다', '준비'];
   var SCHEDULE_WORDS = ['다음 회의', '일정', '까지', '오전', '오후', '월요일', '화요일', '수요일', '목요일', '금요일', '주까지'];
@@ -413,6 +1134,7 @@
     }
 
     return {
+      sentences: sentences,
       overview: overview,
       decisions: decisions.slice(0, 5),
       actions: actions.slice(0, 5),
@@ -426,12 +1148,6 @@
       return '<li>' + escapeHtml(item) + '</li>';
     }).join('');
     return '<div class="summary-block"><h3>' + title + '</h3><ul>' + lis + '</ul></div>';
-  }
-
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
   }
 
   function showResult(summary) {
@@ -448,11 +1164,229 @@
     resultArea.innerHTML = html;
   }
 
+  // ===== 4. 후속 조치 뽑기 =====
+  // 할 일 표현이 있거나 '~까지' 기한이 있는 문장을 후속 조치로 봄 (다음 회의 안내는 제외)
+  function isFollowupSentence(s) {
+    if (s.indexOf('다음 회의') !== -1) return false;
+    if (/\d+월\s*\d+일부터/.test(s)) return false; // '~부터 ~까지' 같은 기간 안내는 제외
+    return containsAny(s, ACTION_WORDS) || s.indexOf('까지') !== -1;
+  }
+
+  // 문장에서 기한 찾기 (예: 이번 주 금요일, 12월 10일, 내일)
+  function findDue(s) {
+    var m = s.match(/((?:이번|다음)\s?주\s*)?([가-힣]요일|\d+월\s*\d+일|\d+일|월말|내일|모레|오늘)(\s*(?:오전|오후))?(\s*\d+시)?\s*까지/);
+    return m ? m[0].replace(/\s*까지$/, '').trim() : '';
+  }
+
+  // 문장에서 담당자 찾기 (참석자 이름이 들어 있으면 그 사람)
+  function findOwner(s) {
+    var names = getAttendees()
+      .map(function (a) { return a.name; })
+      .filter(function (n) { return n; });
+    if (names.length === 0) names = DEMO_NAMES;
+    for (var i = 0; i < names.length; i++) {
+      if (s.indexOf(names[i]) !== -1) return names[i];
+    }
+    return '';
+  }
+
+  function buildFollowups(summary) {
+    return summary.sentences.filter(isFollowupSentence).slice(0, 8).map(function (s) {
+      return { task: s, owner: findOwner(s), due: findDue(s) };
+    });
+  }
+
+  function renderFollowups() {
+    followupList.innerHTML = '';
+
+    if (followups.length === 0) {
+      followupList.innerHTML = '<div class="followup-empty">찾은 후속 조치가 없어요. \'+ 항목 추가\'로 직접 넣을 수 있어요.</div>';
+    }
+
+    followups.forEach(function (item, index) {
+      var row = document.createElement('div');
+      row.className = 'followup-row';
+      row.innerHTML =
+        '<input class="input followup-task" type="text" placeholder="할 일" aria-label="할 일">' +
+        '<input class="input followup-owner" type="text" list="attendeeNames" placeholder="담당자" aria-label="담당자">' +
+        '<input class="input followup-due" type="text" placeholder="기한" aria-label="기한">' +
+        '<button class="btn-icon" type="button" title="항목 삭제" aria-label="항목 삭제">×</button>';
+
+      var taskInput = row.querySelector('.followup-task');
+      var ownerInput = row.querySelector('.followup-owner');
+      var dueInput = row.querySelector('.followup-due');
+      taskInput.value = item.task;
+      ownerInput.value = item.owner;
+      dueInput.value = item.due;
+
+      taskInput.addEventListener('input', function () { item.task = taskInput.value; updateMailArea(); });
+      ownerInput.addEventListener('input', function () { item.owner = ownerInput.value; updateMailArea(); });
+      dueInput.addEventListener('input', function () { item.due = dueInput.value; updateMailArea(); });
+      row.querySelector('.btn-icon').addEventListener('click', function () {
+        followups.splice(index, 1);
+        renderFollowups();
+      });
+
+      followupList.appendChild(row);
+    });
+
+    updateMailArea();
+  }
+
+  addFollowupBtn.addEventListener('click', function () {
+    followups.push({ task: '', owner: '', due: '' });
+    renderFollowups();
+    var tasks = followupList.querySelectorAll('.followup-task');
+    tasks[tasks.length - 1].focus();
+  });
+
+  // ===== 5. 메일 작성 =====
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function getDateText() {
+    if (!meetingDate.value) return '';
+    var p = meetingDate.value.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var text = p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + WEEKDAYS[d.getDay()] + ')';
+    if (meetingStart.value) text += ' ' + meetingStart.value + (meetingEnd.value ? '~' + meetingEnd.value : '');
+    return text;
+  }
+
+  function getMailSubject() {
+    var title = meetingTitle.value.trim() || '회의';
+    var datePart = meetingDate.value ? ' (' + meetingDate.value.slice(5).replace('-', '/') + ')' : '';
+    return '[후속 조치 안내] ' + title + datePart;
+  }
+
+  function getMailBody() {
+    var attendees = getAttendees();
+    var lines = [];
+
+    lines.push('안녕하세요. 회의 참석자 여러분,');
+    lines.push('오늘 회의 내용과 후속 조치를 정리해 공유드립니다.');
+    lines.push('');
+    lines.push('■ 회의 정보');
+    lines.push('- 회의명: ' + (meetingTitle.value.trim() || '-'));
+    lines.push('- 일시: ' + (getDateText() || '-'));
+    lines.push('- 장소: ' + (meetingPlace.value.trim() || '-'));
+    lines.push('- 참석자: ' + (attendees.map(function (a) { return a.name || a.email; }).join(', ') || '-'));
+
+    if (lastSummary && lastSummary.decisions.length) {
+      lines.push('');
+      lines.push('■ 결정 사항');
+      lastSummary.decisions.forEach(function (s) { lines.push('- ' + s); });
+    }
+
+    lines.push('');
+    lines.push('■ 후속 조치');
+    var items = followups.filter(function (f) { return f.task.trim(); });
+    if (items.length === 0) {
+      lines.push('- (없음)');
+    } else {
+      items.forEach(function (f, i) {
+        lines.push((i + 1) + '. ' + f.task.trim());
+        lines.push('   담당: ' + (f.owner.trim() || '미정') + ' / 기한: ' + (f.due.trim() || '미정'));
+      });
+    }
+
+    if (lastSummary && lastSummary.schedules.length) {
+      lines.push('');
+      lines.push('■ 일정');
+      lastSummary.schedules.forEach(function (s) { lines.push('- ' + s); });
+    }
+
+    lines.push('');
+    lines.push('내용 중 수정이 필요한 부분이 있으면 회신 부탁드립니다.');
+    lines.push('감사합니다.');
+
+    return lines.join('\n');
+  }
+
+  function getRecipients() {
+    var valid = [];
+    var invalid = [];
+    getAttendees().forEach(function (a) {
+      if (!a.email) return;
+      if (isValidEmail(a.email)) valid.push(a.email);
+      else invalid.push(a.email);
+    });
+    return { valid: valid, invalid: invalid };
+  }
+
+  function setMailMessage(text, type) {
+    mailMessage.textContent = text;
+    mailMessage.className = 'mail-message' + (type ? ' is-' + type : '');
+  }
+
+  function updateMailArea() {
+    if (!followupCard.classList.contains('is-visible')) return;
+    var r = getRecipients();
+    mailTo.textContent = r.valid.length ? r.valid.join(', ') : '이메일이 입력된 참석자가 없어요. 1번 회의 정보에 이메일을 넣어주세요.';
+    mailPreview.textContent = '제목: ' + getMailSubject() + '\n\n' + getMailBody();
+    setMailMessage('', '');
+  }
+
+  sendMailBtn.addEventListener('click', function () {
+    var r = getRecipients();
+
+    if (r.valid.length === 0) {
+      setMailMessage('받는 사람이 없어요. 1번 회의 정보에서 참석자 이메일을 입력해 주세요.', 'error');
+      return;
+    }
+
+    // 내 메일 프로그램(Outlook, Gmail 등)을 열어 받는 사람·제목·본문을 채움
+    var body = getMailBody().replace(/\n/g, '\r\n');
+    var url = 'mailto:' + r.valid.map(encodeURIComponent).join(',') +
+      '?subject=' + encodeURIComponent(getMailSubject()) +
+      '&body=' + encodeURIComponent(body);
+
+    window.location.href = url;
+
+    var msg = '메일 프로그램을 열었어요. 내용을 확인한 뒤 \'보내기\'를 눌러주세요.';
+    if (r.invalid.length) msg += ' (형식이 잘못되어 빠진 이메일: ' + r.invalid.join(', ') + ')';
+    if (url.length > 1800) msg += ' 본문이 길어 일부 메일 프로그램에서 잘릴 수 있어요. 잘렸다면 \'본문 복사\'로 붙여넣어 주세요.';
+    setMailMessage(msg, r.invalid.length ? 'error' : 'ok');
+  });
+
+  copyMailBtn.addEventListener('click', function () {
+    var text = getMailBody();
+
+    function fallbackCopy() {
+      var temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      temp.remove();
+      setMailMessage(ok ? '메일 본문을 복사했어요. 메일 작성 창에 붙여넣으세요.' : '복사하지 못했어요. 아래 미리보기에서 직접 복사해 주세요.', ok ? 'ok' : 'error');
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setMailMessage('메일 본문을 복사했어요. 메일 작성 창에 붙여넣으세요.', 'ok');
+      }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  // ===== 정리 실행 =====
+  function runSummary(text) {
+    lastSummary = buildSummary(text);
+    showResult(lastSummary);
+    resultBadge.textContent = '정리 완료';
+
+    followups = buildFollowups(lastSummary);
+    followupCard.classList.add('is-visible');
+    renderFollowups();
+  }
+
   button.addEventListener('click', function () {
     var text = textarea.value.trim();
 
     if (!text) {
-      resultArea.innerHTML = '<div class="empty-state">먼저 회의 내용을 입력해 주세요.</div>';
+      resultArea.innerHTML = '<div class="empty-state">먼저 녹화본을 첨부하거나 회의 내용을 입력해 주세요.</div>';
       resultBadge.textContent = '';
       return;
     }
@@ -461,12 +1395,12 @@
     button.disabled = true;
 
     setTimeout(function () {
-      var summary = buildSummary(text);
-      showResult(summary);
-      resultBadge.textContent = '정리 완료';
+      runSummary(text);
       button.disabled = false;
     }, 400);
   });
+
+  onAttendeesChanged();
 })();
 </script>
 </body>
